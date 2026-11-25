@@ -88,9 +88,10 @@ endif()
 if (GGML_METAL)
     add_compile_definitions(GGML_USE_METAL)
 
-    # copy ggml-metal.metal to bin directory
-
-    configure_file(ggml/src/ggml-metal.metal ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ggml-metal.metal COPYONLY)
+    # Older ggml versions ship this file; newer ones embed the Metal library.
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/ggml/src/ggml-metal.metal")
+        configure_file(ggml/src/ggml-metal.metal ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ggml-metal.metal COPYONLY)
+    endif()
 
 endif()
 
